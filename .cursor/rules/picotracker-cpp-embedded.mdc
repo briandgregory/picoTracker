@@ -1,0 +1,29 @@
+---
+description: C/C++ style and embedded rules for first-party firmware sources
+globs: sources/**/*.{h,hpp,c,cpp}
+alwaysApply: false
+---
+
+# picoTracker — C++ firmware conventions
+
+Applies to **first-party** code under `sources/`. **`sources/Externals/`** is vendored — do not mass-restyle; only minimal patches if required.
+
+## Style
+
+- Follow the **[Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)**; CI uses **`clang-format`** — format changed files before commit.
+- Mirror the **surrounding file**: includes, naming, and abstraction level.
+
+## Logging and strings
+
+- Do **not** use **`printf` / `sprintf` / `snprintf`** (stack/RAM cost on embedded). Use **`nanoprintf.h`** where formatted output is required outside `Trace`.
+- For **debug logging**, use **`Trace`** (`System/Console/Trace.h`), not raw nanoprintf in normal code paths.
+
+## Memory and RT
+
+- Respect **no-heap** constraints where the tree uses them (`config/no_heap.h`, static buffers, ETL containers).
+- Prefer **static allocation** for audio buffers; avoid unbounded dynamic allocation on hot paths.
+
+## Types and APIs
+
+- Reuse existing **`fixed`** audio math and project patterns (`Variable`, `FourCC`, `WatchedVariable`) instead of parallel systems.
+- Keep **`CMakeLists.txt`** changes minimal and consistent with sibling targets (RP2040 vs `ADV`).

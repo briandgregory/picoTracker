@@ -1,0 +1,11 @@
+---
+description: Fork-only design docs and experimental features
+globs: docs/fork/**/*
+alwaysApply: false
+---
+
+# Fork documentation (`docs/fork/`)
+
+- Treat **`docs/fork/`** as **fork-specific**: design plans, experimental roadmaps, and notes that are **not** upstream release documentation.
+- Do **not** merge fork-only plans into **`README.md`**, **`docs/DEV.md`**, or **`docs/CONTRIBUTING.md`** unless the fork intends to replace upstream docs.
+- When a fork feature stabilizes, consolidate or link from the fork’s **README** rather than duplicating long specs in multiple places.

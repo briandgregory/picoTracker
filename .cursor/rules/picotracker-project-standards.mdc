@@ -1,0 +1,34 @@
+---
+description: picoTracker compatibility, workflow, and scope (upstream-aligned)
+alwaysApply: true
+---
+
+# picoTracker — project standards
+
+## Compatibility (see `docs/DEV.md`)
+
+When changing behavior users depend on, preserve unless an issue explicitly agrees otherwise:
+
+- **Remote UI** protocol stays compatible with existing clients (version or extend carefully).
+- **Project file format** and **Advance conversion** path — backward compatible changes only; bump/version new fields.
+- **Export formats** (theme, instruments) — backward compatible with prior firmware.
+- **Screen map layout**, **physical button names/bindings**, and **existing keycombos** — do not change. **New** keycombos must be compatible with **Advance**.
+
+Fork-only features should live behind clear boundaries (separate views, new FourCCs with defaults) so upstream merges stay possible.
+
+## Contribution-style workflow (see `docs/CONTRIBUTING.md`)
+
+- Discuss approach in a **related GitHub issue** before large PRs.
+- Prefer **issues** with `help wanted` / `good first issue` when applicable.
+- **Test on real hardware** when possible; state in PR if you cannot.
+- Run **`clang-format`** on touched C/C++ before PR; avoid **cosmetic-only** diffs.
+- Follow the **smoke test** mindset: new/load project, playback, instruments, MIDI if relevant, and the area you changed.
+
+## Commit messages
+
+- Do **not** mention AI, agents, assistants, or automated tooling in commit messages or PR titles/bodies. Write messages as a human contributor would: **what** changed and **why**, in complete sentences.
+
+## Scope of change
+
+- Match **existing** naming, `FourCC` patterns, `Variable` / `Config` / `Project` usage, and adapter layout.
+- Do not add drive-by refactors or unrelated files in the same change.
